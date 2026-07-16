@@ -1,0 +1,18 @@
+# Python virtual environment and database
+backend/venv/
+backend/cinematch.db
+backend/app/ml/data/
+backend/app/ml/models/*.pkl
+backend/.env
+__pycache__/
+*.pyc
+
+# Node dependencies and build folders
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local
+
+# IDE configurations
+.vscode/
+.idea/
+.DS_Store

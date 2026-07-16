@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Star, Heart, Calendar } from 'lucide-react';
+import { Star, Heart, Calendar, Film } from 'lucide-react';
 import { useCineMatchAuth } from '../context/AuthContext';
 import { userService } from '../services/api';
 
@@ -20,7 +20,7 @@ const MovieCard = ({
   const tmdbId = parseInt(id, 10);
   const posterUrl = posterPath 
     ? `https://image.tmdb.org/t/p/w342${posterPath}` 
-    : 'https://via.placeholder.com/342x513?text=No+Poster+Available';
+    : null;
 
   const year = releaseDate ? releaseDate.split('-')[0] : 'N/A';
 
@@ -62,13 +62,21 @@ const MovieCard = ({
     >
       {/* Poster Image Container */}
       <div className="relative aspect-[2/3] movie-card-zoom overflow-hidden bg-cinema-dark">
-        <img 
-          src={posterUrl} 
-          alt={title} 
-          loading="lazy"
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-          onError={(e) => { e.target.src = 'https://via.placeholder.com/342x513?text=Poster'; }}
-        />
+        {posterUrl ? (
+          <img 
+            src={posterUrl} 
+            alt={title} 
+            loading="lazy"
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            onError={(e) => { e.target.src = ''; }}
+          />
+        ) : (
+          <div className="w-full h-full bg-gradient-to-br from-slate-900 via-cinema-dark to-slate-950 flex flex-col items-center justify-center p-4 text-center select-none group-hover:scale-105 transition-transform duration-500 border border-white/5">
+            <Film className="w-8 h-8 text-accent/40 mb-2 animate-pulse" />
+            <p className="text-xs font-bold text-white/95 line-clamp-3 px-1 leading-snug">{title}</p>
+            <span className="text-[9px] uppercase tracking-wider text-accent mt-2 font-semibold">CineMatch AI</span>
+          </div>
+        )}
 
         {/* Favorite overlay button */}
         <button
